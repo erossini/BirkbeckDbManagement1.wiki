@@ -77,3 +77,16 @@ ORDER BY NumberOfUsers DESC
 ```
 
 ![image](https://github.com/user-attachments/assets/f5f09e9e-4d1b-412b-9fd1-5bc4e5971daf)
+
+## List the category and current price for all items costing more than 100, ordered by ascending category and, within category, by descending price
+
+```sql
+SELECT i.item_category, i.item_price
+FROM item i
+GROUP BY i.item_category, i.item_price
+HAVING (i.item_price > 100)
+ORDER BY i.item_category, i.item_price DESC
+```
+
+![image](https://github.com/user-attachments/assets/767ff1b1-8b37-4951-b95e-fa9a361c884d)
+
