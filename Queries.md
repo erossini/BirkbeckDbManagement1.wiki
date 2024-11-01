@@ -6,7 +6,7 @@ FROM erossi03dbm.item i
 WHERE i.item_category = 'Book' AND i.item_price < 5
 ```
 
-![image](https://github.com/user-attachments/assets/c70b1a86-601c-46b9-a33f-2beef5a0421e)
+![image](https://github.com/user-attachments/assets/abb1d43c-bb63-4618-b99c-b2f789b8ea9f)
 
 ## Find the descriptions of items bought by the user with name "Smith"
 
