@@ -28,7 +28,31 @@ FROM buys b
     INNER JOIN user u ON b.buys_user = u.user_id 
     INNER JOIN item i ON b.buys_item = i.item_id
 GROUP BY u.name
-HAVING (SUM(i.item_price) > 1000)
+HAVING (SUM(b.buys_price) > 1000)
 ```
 
-![image](https://github.com/user-attachments/assets/21077221-84d7-4ba1-9c2b-ab61e1916cb7)
+![image](https://github.com/user-attachments/assets/503b09c4-1ef2-40f2-b716-0cc9f06a9d43)
+
+## For each category, find the average current price of items in that category
+
+```sql
+SELECT i.item_category, AVG(i.item_price) AS AvgPrice
+FROM item i
+GROUP BY i.item_category
+```
+
+![image](https://github.com/user-attachments/assets/dda49157-423d-4522-8d49-74571065a6f1)
+
+## Find the descriptions of items which have not been rated by any user
+
+```sql
+SELECT item_description, item_id
+FROM   item
+WHERE (NOT (item_id IN
+                 (SELECT rates_item
+                 FROM rates
+                 GROUP BY rates_item)))
+```
+
+![image](https://github.com/user-attachments/assets/a4b3855f-7351-4ce8-bc5c-18af07997498)
+
