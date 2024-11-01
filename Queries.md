@@ -90,3 +90,14 @@ ORDER BY i.item_category, i.item_price DESC
 
 ![image](https://github.com/user-attachments/assets/767ff1b1-8b37-4951-b95e-fa9a361c884d)
 
+## Find the name(s) of users and description(s) of item(s) such that the user bought the item for a price greater than the current price.
+
+```sql
+SELECT u.name, i.item_description, b.buys_price, i.item_price
+FROM user u 
+    INNER JOIN buys b ON u.user_id = b.buys_user 
+	INNER JOIN item i ON b.buys_item = i.item_id AND b.buys_price > i.item_price
+GROUP BY u.name, i.item_description, b.buys_price, i.item_price
+```
+
+![image](https://github.com/user-attachments/assets/7cf37e35-f000-4d21-ae77-68dfe75327c9)
