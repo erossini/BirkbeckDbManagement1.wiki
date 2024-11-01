@@ -104,6 +104,18 @@ GROUP BY u.name, i.item_description, b.buys_price, i.item_price
 
 ## For each user, find the descriptions of items they have bought but not rated
 
+```sql
+SELECT u.name, i.item_description
+FROM user u 
+    INNER JOIN buys b ON u.user_id = b.buys_user 
+    INNER JOIN item i ON b.buys_item = i.item_id 
+    LEFT OUTER JOIN rates r ON u.user_id = r.rates_user
+GROUP BY u.name, i.item_description, r.rates_rating
+HAVING (r.rates_rating IS NULL)
+```
+
+![image](https://github.com/user-attachments/assets/5cb878be-86d0-4894-91fe-9f744da7de2c)
+
 ## For each item which has at least 2 ratings, find the average rating for the item
 
 ```sql
