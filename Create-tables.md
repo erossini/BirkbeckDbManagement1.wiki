@@ -24,7 +24,7 @@ CREATE TABLE `erossi03dbm`.`item` (
 CREATE TABLE `erossi03dbm`.`buys` (
   `buys_user` INT NOT NULL,
   `buys_item` INT NOT NULL,
-  `buys_price` DECIMAL(6,2) ZEROFILL NULL),
+  `buys_price` DECIMAL(6,2) NULL DEFAULT NULL),
   PRIMARY KEY ((`buys_user`, `buys_item`));
 ```
 
