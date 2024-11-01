@@ -20,3 +20,15 @@ WHERE (u.name = 'Smith')
 
 ![image](https://github.com/user-attachments/assets/a666905f-e5a9-471b-ba35-241d94bffd40)
 
+## Find the names of users who have bought items with a total value of more than 1000
+
+```sql
+SELECT SUM(i.item_price) AS Total, u.name
+FROM buys b
+    INNER JOIN user u ON b.buys_user = u.user_id 
+    INNER JOIN item i ON b.buys_item = i.item_id
+GROUP BY u.name
+HAVING (SUM(i.item_price) > 1000)
+```
+
+![image](https://github.com/user-attachments/assets/21077221-84d7-4ba1-9c2b-ab61e1916cb7)
