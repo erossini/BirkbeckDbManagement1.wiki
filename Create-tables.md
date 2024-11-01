@@ -12,9 +12,9 @@ CREATE TABLE `erossi03dbm`.`user` (
 ```sql
 CREATE TABLE `erossi03dbm`.`item` (
   `item_id` INT NOT NULL,
-  `item_description` NVARCHAR(100) NOT NULL,
-  `item_category` NVARCHAR(25) NULL,
-  `item_price` DECIMAL(6,2) ZEROFILL NULL,
+  `item_description` VARCHAR(50) NOT NULL,
+  `item_category` VARCHAR(25) NULL,
+  `item_price` DECIMAL(6,2) NOT NULL,
   PRIMARY KEY (`item_id`));
 ```
 
