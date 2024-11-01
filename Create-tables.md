@@ -22,11 +22,9 @@ CREATE TABLE `erossi03dbm`.`item` (
 
 ```sql
 CREATE TABLE `erossi03dbm`.`buys` (
-  `buys_id` INT NOT NULL,
   `buys_user` INT NOT NULL,
   `buys_item` INT NOT NULL,
-  `buys_price` DECIMAL(6,2) NOT NULL,
-  PRIMARY KEY (`buys_id`, `buys_user`, `buys_item`));
+  `buys_price` DECIMAL(6,2) NOT NULL);
 ```
 
 ## Rates table
