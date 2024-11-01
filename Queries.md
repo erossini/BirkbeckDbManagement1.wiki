@@ -56,3 +56,24 @@ WHERE (NOT (item_id IN
 
 ![image](https://github.com/user-attachments/assets/a4b3855f-7351-4ce8-bc5c-18af07997498)
 
+## Find the descriptions of items which have been bought by the most users
+
+```sql
+SELECT i.item_description, COUNT(u.user_id) AS NumberOfUsers
+FROM item i 
+INNER JOIN buys b ON i.item_id = b.buys_item 
+INNER JOIN user u ON b.buys_user = u.user_id
+GROUP BY i.item_description
+HAVING COUNT(*) = (
+	SELECT COUNT(u.user_id) AS NumberOfUsers
+	FROM item i 
+	INNER JOIN buys b ON i.item_id = b.buys_item 
+	INNER JOIN user u ON b.buys_user = u.user_id
+	GROUP BY i.item_description
+	ORDER BY NumberOfUsers DESC
+	LIMIT 1
+)
+ORDER BY NumberOfUsers DESC
+```
+
+![image](https://github.com/user-attachments/assets/f5f09e9e-4d1b-412b-9fd1-5bc4e5971daf)
