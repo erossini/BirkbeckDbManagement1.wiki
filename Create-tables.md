@@ -3,7 +3,7 @@
 ```sql
 CREATE TABLE `erossi03dbm`.`user` (
   `user_id` INT NOT NULL AUTO_INCREMENT,
-  `user_name` NVARCHAR(50) NOT NULL,
+  `name` NVARCHAR(50) NOT NULL,
   PRIMARY KEY (`user_id`));
 ```
 
