@@ -101,3 +101,7 @@ GROUP BY u.name, i.item_description, b.buys_price, i.item_price
 ```
 
 ![image](https://github.com/user-attachments/assets/7cf37e35-f000-4d21-ae77-68dfe75327c9)
+
+## For each user, find the descriptions of items they have bought but not rated
+
+## For each item which has at least 2 ratings, find the average rating for the item
