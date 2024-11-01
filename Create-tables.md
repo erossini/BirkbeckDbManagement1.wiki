@@ -33,6 +33,5 @@ CREATE TABLE `erossi03dbm`.`buys` (
 CREATE TABLE `erossi03dbm`.`rates` (
   `rates_user` INT NOT NULL,
   `rates_item` INT NOT NULL,
-  `rates_rating` INT ZEROFILL NOT NULL,
-  PRIMARY KEY (`rates_user`, `rates_item`));
+  `rates_rating` INT NOT NULL);
 ```
