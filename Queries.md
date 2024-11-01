@@ -105,3 +105,16 @@ GROUP BY u.name, i.item_description, b.buys_price, i.item_price
 ## For each user, find the descriptions of items they have bought but not rated
 
 ## For each item which has at least 2 ratings, find the average rating for the item
+
+```sql
+SELECT COUNT(r.rates_item) AS SellingTotal, i.item_description, 
+    AVG(r.rates_rating) AS AvgRating
+FROM user u 
+    INNER JOIN buys b ON u.user_id = b.buys_user 
+    INNER JOIN item i ON b.buys_item = i.item_id 
+    INNER JOIN rates r ON u.user_id = r.rates_user
+GROUP BY i.item_description
+HAVING (COUNT(r.rates_item) >= 2)
+```
+
+![image](https://github.com/user-attachments/assets/4b9bac1d-1e4e-4e7e-8940-60c6b07bcb86)
